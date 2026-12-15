@@ -141,6 +141,34 @@ HEADER = r"""
             quick-tap-ms = <175>;
             bindings = <&kp>, <&kp>;
         };
+        // Home-row chords: hold = modifiers (e.g. LC(LGUI) = ctrl+gui), tap = the chord's key.
+        // Like hms, minus require-prior-idle-ms: inside a chord that would force the tap.
+        hmc: home_row_mod_chord {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+        };
+        // Same, tap = sticky key:  &hmc_sk <hold mods> <sticky key>
+        hmc_sk: home_row_mod_chord_sticky {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&sk>;
+        };
+        // Same, tap = caps word:  &hmc_cw <hold mods> 0   (second param ignored)
+        hmc_cw: home_row_mod_chord_caps_word {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&caps_word>;
+        };
         td0: td0 {
             compatible = "zmk,behavior-tap-dance";
             display-name = "Shift/Caps Lock Tap Dance";
@@ -208,88 +236,50 @@ SENSORS = "sensor-bindings = <&rsr_vol &rsr_trans>;"
 # ---------------------------------------------------------------------------
 # Layers
 # ---------------------------------------------------------------------------
-
-THUMBS_R = "&spc L_MIRROR_DEFAULT 0 |  | &lt L_RAISE ESC |  | &lt L_LOWER TAB"
-THUMBS_L = "&lt L_RAISE ESC |  | &lt L_LOWER TAB |  | &spc L_MIRROR_DEFAULT 0"
+THUMBS_R = "&spc L_MIRROR_DEFAULT 0 | &lt L_LOWER ESC | &lt L_LOWER TAB |  | &none"
+THUMBS_L = "&none |  | &lt L_LOWER TAB | &lt L_LOWER ESC | &spc L_MIRROR_DEFAULT 0"
 
 
 def layers():
     default = Layer("default", "QWERTY",
         right=f"""
-        J           | BSPC      | L             | RET   | U             | SQT | Y              |  | SEMI
-        N6          |           | N7            |       | N8            |     | N9             |  | N0
-        M           | &sk LSHFT | &hmf LSFT N   |       | &hms LGUI E   |     | &hms LCTRL I   |  | &hms LALT O
-        LEFT        |           | DOWN          |       | UP            |     | RIGHT          |  | HOME
-        K           | RET       | H             | HOME  | COMMA         | END | DOT            |  | FSLH
+        J    |                | L           |                        | U           | SQT                | Y            | PG_UP              | SEMI
+        N6   |                | N7          |                        | N8          |                    | N9           |                    | N0
+        M    | &hmc_cw LSFT 0 | &hmf LSFT N | &hmc_sk LG(LSFT) LSHFT | &hms LGUI E | &hmc LC(LGUI) BSPC | &hms LCTRL I | &hmc LA(LCTRL) RET | &hms LALT O
+        LEFT |                | DOWN        |                        | UP          |                    | RIGHT        |                    |
+        K    |                | H           | HOME                   | COMMA       | END                | DOT          | PG_DN              | FSLH
         {THUMBS_R}
         """,
         left=f"""
-        Q           | GRAVE | W             | DEL | F             | BSPC | P             | BSPC      | B
-        N1          |       | N2            |     | N3            |      | N4            |           | N5
-        &hms LALT A |       | &hms LCTRL R  |     | &hms LGUI S   |      | &hmf LSFT T   | &sk LSHFT | G
-        BSLH        |       | MINUS         |     | EQUAL         |      | LBKT          |           | RBKT
-        Z           |       | X             |     | C             |      | D             | RET       | V
+        Q           | GRAVE              | W            | DEL                | F           |                        | P           |                 | B
+        N1          |                    | N2           |                    | N3          |                        | N4          |                 | N5
+        &hms LALT A | &hmc LA(LCTRL) RET | &hms LCTRL R | &hmc LC(LGUI) BSPC | &hms LGUI S | &hmc_sk LG(LSFT) LSHFT | &hmf LSFT T | &hmc_cw LSFT 0  | G
+        BSLH        |                    | MINUS        |                    | EQUAL       |                        | LBKT        |                 | RBKT
+        Z           | &bt BT_SEL 0       | X            | &bt BT_SEL 1       | C           |                        | D           | &rgb_ug RGB_TOG | V
         {THUMBS_L}
         """)
 
     lower = Layer("lower", "NUMBER",
         right=f"""
-        N6          |  | N7             |  | N8            |  | N9              |     | N0
-                    |  |                |  |               |  |                 |     |
-        LEFT        |  | &hmf RSFT DOWN |  | &hms LGUI UP  |  | &hms LCTRL RIGHT|     | &hms RALT HOME
-                    |  |                |  |               |  |                 |     |
-        F7          |  | F8             |  | F9            |  | F10             | F12 | F11
+        F6 |  | F7   |  | F8   |  | F9    |  | F10
+           |  |      |  |      |  |       |  |
+           |  | LSFT |  | LGUI |  | LCTRL |  | LALT
+           |  |      |  |      |  |       |  |
+           |  |      |  |      |  |       |  |
         {THUMBS_R}
         """,
         left=f"""
-        N1             |    | N2               |  | N3              |  | N4             |  | N5
-                       |    |                  |  |                 |  |                |  |
-        &hms LALT BSLH |    | &hms LCTRL MINUS |  | &hms LGUI EQUAL |  | &hmf LSFT LBKT |  | RBKT
-                       |    |                  |  |                 |  |                |  |
-        F2             | F1 | F3               |  | F4              |  | F5             |  | F6
+        F1   |  | F2    |  | F3         |  | F4   |  | F5
+             |  |       |  |            |  |      |  |
+        LALT |  | LCTRL |  | LGUI       |  | LSFT |  |
+             |  |       |  |            |  |      |  |
+        F11  |  | F12   |  | &kp KP_DOT |  |      |  |
         {THUMBS_L}
-        """)
-
-    raise_ = Layer("raise", "SYMBOL",
-        right=f"""
-        N6          |  | N7    |  | N8    |  | N9            |               | N0
-                    |  |       |  |       |  |               | &bt BT_CLR    |
-        LEFT        |  | DOWN  |  | UP    |  | RIGHT         |               | HOME
-                    |  |       |  |       |  |               | &bt BT_SEL 2  |
-        &to L_SLEEP |  | PG_DN |  | PG_UP |  | &bt BT_SEL 0  |               | &bt BT_SEL 1
-        {THUMBS_R}
         """,
-        left=f"""
-        N1             |                 | N2               |  | N3              |  | N4             |  | N5
-                       | &rgb_ug RGB_ON  |                  |  |                 |  |                |  |
-        &hms LALT BSLH |                 | &hms LCTRL MINUS |  | &hms LGUI EQUAL |  | &hmf LSFT LBKT |  | RBKT
-                       | &rgb_ug RGB_OFF |                  |  |                 |  |                |  |
-        GRAVE          |                 | C_VOL_DN         |  | C_VOL_UP        |  | C_BRI_DN       |  | C_BRI_UP
-        {THUMBS_L}
-        """)
+        fill='&none',
+                  )
 
-    sleep = Layer("sleep", "PAUSE_FOR_TRAVEL", mirror=False, fill="&none",
-                  inherit_chords=False,
-        right="""
-        | | | | | | | |
-        | | | | | | | |
-        | | | | | | | |
-        | | | | | | | |
-        &unlock_combo L_DEFAULT 0 | | | | | | | |
-        | | | |
-        """,
-        # unlock sits on the mirror twin of the right-hand key so that
-        # &to L_SLEEP from either SYMBOL or SYMBOL_MIRROR is undone the same way
-        left="""
-        | | | | | | | |
-        | | | | | | | |
-        | | | | | | | |
-        | | | | | | | |
-        | | | | | | | | &unlock_combo L_DEFAULT 0
-        | | | |
-        """)
-
-    return [default, lower, raise_, sleep]
+    return [default, lower]
 
 
 # ---------------------------------------------------------------------------

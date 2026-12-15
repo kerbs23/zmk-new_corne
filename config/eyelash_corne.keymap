@@ -2,11 +2,8 @@
 
 #define L_DEFAULT 0
 #define L_LOWER 1
-#define L_RAISE 2
-#define L_MIRROR_DEFAULT 3
-#define L_MIRROR_LOWER 4
-#define L_MIRROR_RAISE 5
-#define L_SLEEP 6
+#define L_MIRROR_DEFAULT 2
+#define L_MIRROR_LOWER 3
 
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 1200  // 600
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 25   // 10
@@ -59,6 +56,34 @@
             quick-tap-ms = <175>;
             bindings = <&kp>, <&kp>;
         };
+        // Home-row chords: hold = modifiers (e.g. LC(LGUI) = ctrl+gui), tap = the chord's key.
+        // Like hms, minus require-prior-idle-ms: inside a chord that would force the tap.
+        hmc: home_row_mod_chord {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&kp>;
+        };
+        // Same, tap = sticky key:  &hmc_sk <hold mods> <sticky key>
+        hmc_sk: home_row_mod_chord_sticky {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&sk>;
+        };
+        // Same, tap = caps word:  &hmc_cw <hold mods> 0   (second param ignored)
+        hmc_cw: home_row_mod_chord_caps_word {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            bindings = <&kp>, <&caps_word>;
+        };
         td0: td0 {
             compatible = "zmk,behavior-tap-dance";
             display-name = "Shift/Caps Lock Tap Dance";
@@ -108,84 +133,79 @@
 / {
     combos {
         compatible = "zmk,combos";
-        c_1_2_default { timeout-ms = <100>; key-positions = <1 2>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp GRAVE>; };
-        c_1_2_14_15_raise { timeout-ms = <100>; key-positions = <1 2 14 15>; layers = <L_RAISE>; bindings = <&rgb_ug RGB_ON>; };
-        c_1_2_14_15_mirror_raise { timeout-ms = <100>; key-positions = <1 2 14 15>; layers = <L_MIRROR_RAISE>; bindings = <&bt BT_CLR>; };
-        c_1_14_default { timeout-ms = <100>; key-positions = <1 14>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N1>; };
-        c_1_14_mirror_default { timeout-ms = <100>; key-positions = <1 14>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N0>; };
-        c_2_3_default { timeout-ms = <100>; key-positions = <2 3>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp DEL>; };
-        c_2_3_mirror_default { timeout-ms = <100>; key-positions = <2 3>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp SQT>; };
-        c_2_15_default { timeout-ms = <100>; key-positions = <2 15>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N2>; };
-        c_2_15_mirror_default { timeout-ms = <100>; key-positions = <2 15>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N9>; };
-        c_3_4_default { timeout-ms = <100>; key-positions = <3 4>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp BSPC>; };
-        c_3_4_mirror_default { timeout-ms = <100>; key-positions = <3 4>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp RET>; };
-        c_3_16_default { timeout-ms = <100>; key-positions = <3 16>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N3>; };
-        c_3_16_mirror_default { timeout-ms = <100>; key-positions = <3 16>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N8>; };
-        c_4_5_default { timeout-ms = <100>; key-positions = <4 5>; layers = <L_DEFAULT L_LOWER L_RAISE L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp BSPC>; };
-        c_4_17_default { timeout-ms = <100>; key-positions = <4 17>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N4>; };
-        c_4_17_mirror_default { timeout-ms = <100>; key-positions = <4 17>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N7>; };
-        c_5_18_default { timeout-ms = <100>; key-positions = <5 18>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N5>; };
-        c_5_18_mirror_default { timeout-ms = <100>; key-positions = <5 18>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N6>; };
-        c_7_8_default { timeout-ms = <100>; key-positions = <7 8>; layers = <L_DEFAULT L_LOWER L_RAISE L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp BSPC>; };
-        c_7_22_default { timeout-ms = <100>; key-positions = <7 22>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N6>; };
-        c_7_22_mirror_default { timeout-ms = <100>; key-positions = <7 22>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N5>; };
-        c_8_9_default { timeout-ms = <100>; key-positions = <8 9>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp RET>; };
-        c_8_9_mirror_default { timeout-ms = <100>; key-positions = <8 9>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp BSPC>; };
-        c_8_23_default { timeout-ms = <100>; key-positions = <8 23>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N7>; };
-        c_8_23_mirror_default { timeout-ms = <100>; key-positions = <8 23>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N4>; };
-        c_9_10_default { timeout-ms = <100>; key-positions = <9 10>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp SQT>; };
-        c_9_10_mirror_default { timeout-ms = <100>; key-positions = <9 10>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp DEL>; };
-        c_9_24_default { timeout-ms = <100>; key-positions = <9 24>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N8>; };
-        c_9_24_mirror_default { timeout-ms = <100>; key-positions = <9 24>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N3>; };
-        c_10_11_mirror_default { timeout-ms = <100>; key-positions = <10 11>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp GRAVE>; };
-        c_10_11_25_26_raise { timeout-ms = <100>; key-positions = <10 11 25 26>; layers = <L_RAISE>; bindings = <&bt BT_CLR>; };
-        c_10_11_25_26_mirror_raise { timeout-ms = <100>; key-positions = <10 11 25 26>; layers = <L_MIRROR_RAISE>; bindings = <&rgb_ug RGB_ON>; };
-        c_10_25_default { timeout-ms = <100>; key-positions = <10 25>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N9>; };
-        c_10_25_mirror_default { timeout-ms = <100>; key-positions = <10 25>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N2>; };
-        c_11_26_default { timeout-ms = <100>; key-positions = <11 26>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp N0>; };
-        c_11_26_mirror_default { timeout-ms = <100>; key-positions = <11 26>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp N1>; };
-        c_14_15_29_30_raise { timeout-ms = <100>; key-positions = <14 15 29 30>; layers = <L_RAISE>; bindings = <&rgb_ug RGB_OFF>; };
-        c_14_15_29_30_mirror_raise { timeout-ms = <100>; key-positions = <14 15 29 30>; layers = <L_MIRROR_RAISE>; bindings = <&bt BT_SEL 2>; };
-        c_14_29_default { timeout-ms = <100>; key-positions = <14 29>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp BSLH>; };
-        c_14_29_mirror_default { timeout-ms = <100>; key-positions = <14 29>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp HOME>; };
-        c_15_30_default { timeout-ms = <100>; key-positions = <15 30>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp MINUS>; };
-        c_15_30_mirror_default { timeout-ms = <100>; key-positions = <15 30>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp RIGHT>; };
-        c_16_31_default { timeout-ms = <100>; key-positions = <16 31>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp EQUAL>; };
-        c_16_31_mirror_default { timeout-ms = <100>; key-positions = <16 31>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp UP>; };
-        c_17_18_default { timeout-ms = <100>; key-positions = <17 18>; layers = <L_DEFAULT L_LOWER L_RAISE L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&sk LSHFT>; };
-        c_17_32_default { timeout-ms = <100>; key-positions = <17 32>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp LBKT>; };
-        c_17_32_mirror_default { timeout-ms = <100>; key-positions = <17 32>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp DOWN>; };
-        c_18_33_default { timeout-ms = <100>; key-positions = <18 33>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp RBKT>; };
-        c_18_33_mirror_default { timeout-ms = <100>; key-positions = <18 33>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp LEFT>; };
-        c_22_23_default { timeout-ms = <100>; key-positions = <22 23>; layers = <L_DEFAULT L_LOWER L_RAISE L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&sk LSHFT>; };
-        c_22_36_default { timeout-ms = <100>; key-positions = <22 36>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp LEFT>; };
-        c_22_36_mirror_default { timeout-ms = <100>; key-positions = <22 36>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp RBKT>; };
-        c_23_37_default { timeout-ms = <100>; key-positions = <23 37>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp DOWN>; };
-        c_23_37_mirror_default { timeout-ms = <100>; key-positions = <23 37>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp LBKT>; };
-        c_24_38_default { timeout-ms = <100>; key-positions = <24 38>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp UP>; };
-        c_24_38_mirror_default { timeout-ms = <100>; key-positions = <24 38>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp EQUAL>; };
-        c_25_26_39_40_raise { timeout-ms = <100>; key-positions = <25 26 39 40>; layers = <L_RAISE>; bindings = <&bt BT_SEL 2>; };
-        c_25_26_39_40_mirror_raise { timeout-ms = <100>; key-positions = <25 26 39 40>; layers = <L_MIRROR_RAISE>; bindings = <&rgb_ug RGB_OFF>; };
-        c_25_39_default { timeout-ms = <100>; key-positions = <25 39>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp RIGHT>; };
-        c_25_39_mirror_default { timeout-ms = <100>; key-positions = <25 39>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp MINUS>; };
-        c_26_40_default { timeout-ms = <100>; key-positions = <26 40>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp HOME>; };
-        c_26_40_mirror_default { timeout-ms = <100>; key-positions = <26 40>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp BSLH>; };
-        c_29_30_lower { timeout-ms = <100>; key-positions = <29 30>; layers = <L_LOWER>; bindings = <&kp F1>; };
-        c_29_30_mirror_lower { timeout-ms = <100>; key-positions = <29 30>; layers = <L_MIRROR_LOWER>; bindings = <&kp F12>; };
-        c_30_31_mirror_default { timeout-ms = <100>; key-positions = <30 31>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp END>; };
-        c_31_32_mirror_default { timeout-ms = <100>; key-positions = <31 32>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp HOME>; };
-        c_32_33_default { timeout-ms = <100>; key-positions = <32 33>; layers = <L_DEFAULT L_LOWER L_RAISE L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp RET>; };
-        c_36_37_default { timeout-ms = <100>; key-positions = <36 37>; layers = <L_DEFAULT L_LOWER L_RAISE L_MIRROR_DEFAULT L_MIRROR_LOWER L_MIRROR_RAISE>; bindings = <&kp RET>; };
-        c_37_38_default { timeout-ms = <100>; key-positions = <37 38>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp HOME>; };
-        c_38_39_default { timeout-ms = <100>; key-positions = <38 39>; layers = <L_DEFAULT L_LOWER L_RAISE>; bindings = <&kp END>; };
-        c_39_40_lower { timeout-ms = <100>; key-positions = <39 40>; layers = <L_LOWER>; bindings = <&kp F12>; };
-        c_39_40_mirror_lower { timeout-ms = <100>; key-positions = <39 40>; layers = <L_MIRROR_LOWER>; bindings = <&kp F1>; };
+        c_1_2_default { timeout-ms = <100>; key-positions = <1 2>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp GRAVE>; };
+        c_1_2_mirror_default { timeout-ms = <100>; key-positions = <1 2>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp PG_UP>; };
+        c_1_14_default { timeout-ms = <100>; key-positions = <1 14>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N1>; };
+        c_1_14_mirror_default { timeout-ms = <100>; key-positions = <1 14>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N0>; };
+        c_2_3_default { timeout-ms = <100>; key-positions = <2 3>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp DEL>; };
+        c_2_3_mirror_default { timeout-ms = <100>; key-positions = <2 3>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp SQT>; };
+        c_2_15_default { timeout-ms = <100>; key-positions = <2 15>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N2>; };
+        c_2_15_mirror_default { timeout-ms = <100>; key-positions = <2 15>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N9>; };
+        c_3_16_default { timeout-ms = <100>; key-positions = <3 16>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N3>; };
+        c_3_16_mirror_default { timeout-ms = <100>; key-positions = <3 16>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N8>; };
+        c_4_17_default { timeout-ms = <100>; key-positions = <4 17>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N4>; };
+        c_4_17_mirror_default { timeout-ms = <100>; key-positions = <4 17>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N7>; };
+        c_5_18_default { timeout-ms = <100>; key-positions = <5 18>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N5>; };
+        c_5_18_mirror_default { timeout-ms = <100>; key-positions = <5 18>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N6>; };
+        c_7_22_default { timeout-ms = <100>; key-positions = <7 22>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N6>; };
+        c_7_22_mirror_default { timeout-ms = <100>; key-positions = <7 22>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N5>; };
+        c_8_23_default { timeout-ms = <100>; key-positions = <8 23>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N7>; };
+        c_8_23_mirror_default { timeout-ms = <100>; key-positions = <8 23>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N4>; };
+        c_9_10_default { timeout-ms = <100>; key-positions = <9 10>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp SQT>; };
+        c_9_10_mirror_default { timeout-ms = <100>; key-positions = <9 10>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp DEL>; };
+        c_9_24_default { timeout-ms = <100>; key-positions = <9 24>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N8>; };
+        c_9_24_mirror_default { timeout-ms = <100>; key-positions = <9 24>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N3>; };
+        c_10_11_default { timeout-ms = <100>; key-positions = <10 11>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp PG_UP>; };
+        c_10_11_mirror_default { timeout-ms = <100>; key-positions = <10 11>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp GRAVE>; };
+        c_10_25_default { timeout-ms = <100>; key-positions = <10 25>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N9>; };
+        c_10_25_mirror_default { timeout-ms = <100>; key-positions = <10 25>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N2>; };
+        c_11_26_default { timeout-ms = <100>; key-positions = <11 26>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp N0>; };
+        c_11_26_mirror_default { timeout-ms = <100>; key-positions = <11 26>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp N1>; };
+        c_14_15_default { timeout-ms = <100>; key-positions = <14 15>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc LA(LCTRL) RET>; };
+        c_14_29_default { timeout-ms = <100>; key-positions = <14 29>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp BSLH>; };
+        c_15_16_default { timeout-ms = <100>; key-positions = <15 16>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc LC(LGUI) BSPC>; };
+        c_15_30_default { timeout-ms = <100>; key-positions = <15 30>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp MINUS>; };
+        c_15_30_mirror_default { timeout-ms = <100>; key-positions = <15 30>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp RIGHT>; };
+        c_16_17_default { timeout-ms = <100>; key-positions = <16 17>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc_sk LG(LSFT) LSHFT>; };
+        c_16_31_default { timeout-ms = <100>; key-positions = <16 31>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp EQUAL>; };
+        c_16_31_mirror_default { timeout-ms = <100>; key-positions = <16 31>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp UP>; };
+        c_17_18_default { timeout-ms = <100>; key-positions = <17 18>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc_cw LSFT 0>; };
+        c_17_32_default { timeout-ms = <100>; key-positions = <17 32>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp LBKT>; };
+        c_17_32_mirror_default { timeout-ms = <100>; key-positions = <17 32>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp DOWN>; };
+        c_18_33_default { timeout-ms = <100>; key-positions = <18 33>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp RBKT>; };
+        c_18_33_mirror_default { timeout-ms = <100>; key-positions = <18 33>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp LEFT>; };
+        c_22_23_default { timeout-ms = <100>; key-positions = <22 23>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc_cw LSFT 0>; };
+        c_22_36_default { timeout-ms = <100>; key-positions = <22 36>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp LEFT>; };
+        c_22_36_mirror_default { timeout-ms = <100>; key-positions = <22 36>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp RBKT>; };
+        c_23_24_default { timeout-ms = <100>; key-positions = <23 24>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc_sk LG(LSFT) LSHFT>; };
+        c_23_37_default { timeout-ms = <100>; key-positions = <23 37>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp DOWN>; };
+        c_23_37_mirror_default { timeout-ms = <100>; key-positions = <23 37>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp LBKT>; };
+        c_24_25_default { timeout-ms = <100>; key-positions = <24 25>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc LC(LGUI) BSPC>; };
+        c_24_38_default { timeout-ms = <100>; key-positions = <24 38>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp UP>; };
+        c_24_38_mirror_default { timeout-ms = <100>; key-positions = <24 38>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp EQUAL>; };
+        c_25_26_default { timeout-ms = <100>; key-positions = <25 26>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&hmc LA(LCTRL) RET>; };
+        c_25_39_default { timeout-ms = <100>; key-positions = <25 39>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp RIGHT>; };
+        c_25_39_mirror_default { timeout-ms = <100>; key-positions = <25 39>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp MINUS>; };
+        c_26_40_mirror_default { timeout-ms = <100>; key-positions = <26 40>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp BSLH>; };
+        c_29_30_default { timeout-ms = <100>; key-positions = <29 30>; layers = <L_DEFAULT L_LOWER>; bindings = <&bt BT_SEL 0>; };
+        c_29_30_mirror_default { timeout-ms = <100>; key-positions = <29 30>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp PG_DN>; };
+        c_30_31_default { timeout-ms = <100>; key-positions = <30 31>; layers = <L_DEFAULT L_LOWER>; bindings = <&bt BT_SEL 1>; };
+        c_30_31_mirror_default { timeout-ms = <100>; key-positions = <30 31>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp END>; };
+        c_31_32_mirror_default { timeout-ms = <100>; key-positions = <31 32>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&kp HOME>; };
+        c_32_33_default { timeout-ms = <100>; key-positions = <32 33>; layers = <L_DEFAULT L_LOWER>; bindings = <&rgb_ug RGB_TOG>; };
+        c_36_37_mirror_default { timeout-ms = <100>; key-positions = <36 37>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&rgb_ug RGB_TOG>; };
+        c_37_38_default { timeout-ms = <100>; key-positions = <37 38>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp HOME>; };
+        c_38_39_default { timeout-ms = <100>; key-positions = <38 39>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp END>; };
+        c_38_39_mirror_default { timeout-ms = <100>; key-positions = <38 39>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&bt BT_SEL 1>; };
+        c_39_40_default { timeout-ms = <100>; key-positions = <39 40>; layers = <L_DEFAULT L_LOWER>; bindings = <&kp PG_DN>; };
+        c_39_40_mirror_default { timeout-ms = <100>; key-positions = <39 40>; layers = <L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&bt BT_SEL 0>; };
+        c_43_44_default { timeout-ms = <100>; key-positions = <43 44>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&lt L_LOWER ESC>; };
+        c_45_46_default { timeout-ms = <100>; key-positions = <45 46>; layers = <L_DEFAULT L_LOWER L_MIRROR_DEFAULT L_MIRROR_LOWER>; bindings = <&lt L_LOWER ESC>; };
     };
 
     conditional_layers {
         compatible = "zmk,conditional-layers";
         cond_mirror_lower { if-layers = <L_MIRROR_DEFAULT L_LOWER>; then-layer = <L_MIRROR_LOWER>; };
-        cond_mirror_raise { if-layers = <L_MIRROR_DEFAULT L_RAISE>; then-layer = <L_MIRROR_RAISE>; };
     };
 
     keymap {
@@ -197,7 +217,7 @@
 &none  &kp Q  &kp W  &kp F  &kp P  &kp B  &none  &kp J  &kp L  &kp U  &kp Y  &kp SEMI  &none
 &none  &hms LALT A  &hms LCTRL R  &hms LGUI S  &hmf LSFT T  &kp G  &none  &none  &none  &kp M  &hmf LSFT N  &hms LGUI E  &hms LCTRL I  &hms LALT O  &none
 &none  &kp Z  &kp X  &kp C  &kp D  &kp V  &none  &none  &kp K  &kp H  &kp COMMA  &kp DOT  &kp FSLH  &none
-&lt L_RAISE ESC  &lt L_LOWER TAB  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_RAISE ESC  &lt L_LOWER TAB
+&none  &lt L_LOWER TAB  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_LOWER TAB  &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -205,21 +225,10 @@
         lower_layer {
             display-name = "NUMBER";
             bindings = <
-&none  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &none  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &none
-&none  &hms LALT BSLH  &hms LCTRL MINUS  &hms LGUI EQUAL  &hmf LSFT LBKT  &kp RBKT  &none  &none  &none  &kp LEFT  &hmf RSFT DOWN  &hms LGUI UP  &hms LCTRL RIGHT  &hms RALT HOME  &none
-&none  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &none  &none  &kp F7  &kp F8  &kp F9  &kp F10  &kp F11  &none
-&lt L_RAISE ESC  &lt L_LOWER TAB  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_RAISE ESC  &lt L_LOWER TAB
-            >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
-        };
-
-        raise_layer {
-            display-name = "SYMBOL";
-            bindings = <
-&none  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &none  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &none
-&none  &hms LALT BSLH  &hms LCTRL MINUS  &hms LGUI EQUAL  &hmf LSFT LBKT  &kp RBKT  &none  &none  &none  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp HOME  &none
-&none  &kp GRAVE  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_BRI_DN  &kp C_BRI_UP  &none  &none  &to L_SLEEP  &kp PG_DN  &kp PG_UP  &bt BT_SEL 0  &bt BT_SEL 1  &none
-&lt L_RAISE ESC  &lt L_LOWER TAB  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_RAISE ESC  &lt L_LOWER TAB
+&none  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &none  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &none
+&none  &kp LALT  &kp LCTRL  &kp LGUI  &kp LSFT  &none  &none  &none  &none  &none  &kp LSFT  &kp LGUI  &kp LCTRL  &kp LALT  &none
+&none  &kp F11  &kp F12  &kp KP_DOT  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &lt L_LOWER TAB  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_LOWER TAB  &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -230,7 +239,7 @@
 &none  &kp SEMI  &kp Y  &kp U  &kp L  &kp J  &none  &kp B  &kp P  &kp F  &kp W  &kp Q  &none
 &none  &hms LALT O  &hms LCTRL I  &hms LGUI E  &hmf LSFT N  &kp M  &none  &none  &none  &kp G  &hmf LSFT T  &hms LGUI S  &hms LCTRL R  &hms LALT A  &none
 &none  &kp FSLH  &kp DOT  &kp COMMA  &kp H  &kp K  &none  &none  &kp V  &kp D  &kp C  &kp X  &kp Z  &none
-&lt L_LOWER TAB  &lt L_RAISE ESC  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_LOWER TAB  &lt L_RAISE ESC
+&none  &lt L_LOWER TAB  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_LOWER TAB  &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -238,32 +247,10 @@
         mirror_lower_layer {
             display-name = "NUMBER_MIRROR";
             bindings = <
-&none  &kp N0  &kp N9  &kp N8  &kp N7  &kp N6  &none  &kp N5  &kp N4  &kp N3  &kp N2  &kp N1  &none
-&none  &hms RALT HOME  &hms LCTRL RIGHT  &hms LGUI UP  &hmf RSFT DOWN  &kp LEFT  &none  &none  &none  &kp RBKT  &hmf LSFT LBKT  &hms LGUI EQUAL  &hms LCTRL MINUS  &hms LALT BSLH  &none
-&none  &kp F11  &kp F10  &kp F9  &kp F8  &kp F7  &none  &none  &kp F6  &kp F5  &kp F4  &kp F3  &kp F2  &none
-&lt L_LOWER TAB  &lt L_RAISE ESC  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_LOWER TAB  &lt L_RAISE ESC
-            >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
-        };
-
-        mirror_raise_layer {
-            display-name = "SYMBOL_MIRROR";
-            bindings = <
-&none  &kp N0  &kp N9  &kp N8  &kp N7  &kp N6  &none  &kp N5  &kp N4  &kp N3  &kp N2  &kp N1  &none
-&none  &kp HOME  &kp RIGHT  &kp UP  &kp DOWN  &kp LEFT  &none  &none  &none  &kp RBKT  &hmf LSFT LBKT  &hms LGUI EQUAL  &hms LCTRL MINUS  &hms LALT BSLH  &none
-&none  &bt BT_SEL 1  &bt BT_SEL 0  &kp PG_UP  &kp PG_DN  &to L_SLEEP  &none  &none  &kp C_BRI_UP  &kp C_BRI_DN  &kp C_VOL_UP  &kp C_VOL_DN  &kp GRAVE  &none
-&lt L_LOWER TAB  &lt L_RAISE ESC  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_LOWER TAB  &lt L_RAISE ESC
-            >;
-            sensor-bindings = <&rsr_vol &rsr_trans>;
-        };
-
-        sleep_layer {
-            display-name = "PAUSE_FOR_TRAVEL";
-            bindings = <
-&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
-&none  &none  &none  &none  &none  &unlock_combo L_DEFAULT 0  &none  &none  &unlock_combo L_DEFAULT 0  &none  &none  &none  &none  &none
-&none  &none  &none  &none  &none  &none
+&none  &kp F10  &kp F9  &kp F8  &kp F7  &kp F6  &none  &kp F5  &kp F4  &kp F3  &kp F2  &kp F1  &none
+&none  &kp LALT  &kp LCTRL  &kp LGUI  &kp LSFT  &none  &none  &none  &none  &none  &kp LSFT  &kp LGUI  &kp LCTRL  &kp LALT  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &kp KP_DOT  &kp F12  &kp F11  &none
+&none  &lt L_LOWER TAB  &spc L_MIRROR_DEFAULT 0  &spc L_MIRROR_DEFAULT 0  &lt L_LOWER TAB  &none
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
